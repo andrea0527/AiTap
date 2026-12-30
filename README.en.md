@@ -17,7 +17,7 @@
 
 ---
 
-**Aitap** turns a natural gesture — a double tap on the back of your smartphone — into an invisible universal scanner when you're on the Home screen, and into a **100% AI** multimodal assistant (no OCR) inside any app. Everything you want to remember stays organized in your **Mind Space**.
+**Aitap** turns a natural gesture — a double tap on the back of your smartphone — into an invisible universal scanner when you're on the Home screen, and into a multimodal **AI** assistant inside any app. Everything you want to remember stays organized in your **Mind Space**.
 
 ## ✨ Features
 
@@ -26,15 +26,15 @@
 - Automatically pauses detection when the screen is off, during phone calls (`CallGate`), or when in a pocket (`PocketGate`).
 
 ### 📷 Invisible QR & barcode scanner (Home)
-Launches in a transparent `1×1` window with zero animations or intermediate screens:
+Launches invisibly (in a transparent `1×1` window with zero animations or intermediate screens) and scans:
 - **URLs (`http://` / `https://`)**: opens clean links immediately; blocks suspicious URLs with an explicit warning (`@`-masked hosts, raw IPs, `xn--` punycode, URL shorteners, direct `.apk`/`.exe`/`.zip` downloads, suspicious HTTP).
 - **Linear barcodes**: searches directly on Google.
 - **Wi-Fi networks**: supports both standard `WIFI:...` QR codes and plain-text credentials (`SSID/Network` + `Password`), prompting native connection (`Settings.ACTION_WIFI_ADD_NETWORKS`).
 - **Calendar events**: recognizes iCalendar (`BEGIN:VEVENT`) and natural-language appointments (dates, relative words, times, and locations), saving to Mind Space and Calendar.
 - **Plain text**: quick actions for **`Save to Mind Space`**, **`Search on Google`**, and **`Copy`**.
 
-### 🧠 100% AI multimodal analysis (inside apps)
-Silent screen capture, rotating multicolor edge glow, and a *circle with your finger* gesture — no local OCR:
+### 🧠 Multimodal AI analysis (inside apps)
+Silent screen capture, rotating multicolor edge glow, and a *circle with your finger* gesture:
 - **On-device Gemini Nano** (`ML Kit GenAI Prompt API` / AICore) with a 2-step pipeline: faithful visual transcription (`temperature = 0`) → holistic reasoning in compact `KEY: value` format.
 - **Offline `.litertlm` models** (**LiteRT-LM**) imported from a folder on your phone, with automatic `GPU → CPU` fallback.
 - **Local network LLM** (OpenAI-compatible Ollama, LM Studio, llama.cpp servers).

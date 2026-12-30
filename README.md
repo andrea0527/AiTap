@@ -33,7 +33,7 @@ Si avvia invisibile (in una finestra `1×1` trasparente senza animazioni né sch
 - **Appuntamenti**: riconosce iCalendar (`BEGIN:VEVENT`) e appuntamenti in testo libero italiano (date, `oggi`/`domani`/`dopodomani`, orari e luogo) con salvataggio in Mind Space e Calendario.
 - **Testo generico**: azioni rapide **`Salva in Mind Space`**, **`Cerca su Google`** e **`Copia`**.
 
-### 🧠 Analisi multimodale 100% AI (dentro le app)
+### 🧠 Analisi multimodale AI (dentro le app)
 Acquisizione silenziosa dello schermo, bagliore multicolore rotante e gesto *cerchia con il dito*:
 - **Gemini Nano on-device** (`ML Kit GenAI Prompt API` / AICore) con pipeline in 2 passaggi: trascrizione visiva fedele (`temperature = 0`) → ragionamento olistico in formato compatto `CHIAVE: valore`.
 - **Modello offline `.litertlm`** (**LiteRT-LM**) importabile da una cartella del telefono con fallback automatico `GPU → CPU`.
