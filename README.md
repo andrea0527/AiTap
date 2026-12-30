@@ -17,7 +17,7 @@
 
 ---
 
-**Aitap** trasforma un gesto naturale — il doppio tap sul retro dello smartphone — in uno scanner universale invisibile quando sei in Home e in un assistente multimodale **100% AI** (senza OCR) quando sei dentro qualsiasi app. Tutto ciò che vuoi ricordare finisce ordinato nel **Mind Space**.
+**Aitap** trasforma un gesto naturale — il doppio tap sul retro dello smartphone — in uno scanner universale invisibile quando sei in Home e in un assistente multimodale **AI** quando sei dentro qualsiasi app. Tutto ciò che vuoi ricordare finisce ordinato nel **Mind Space**.
 
 ## ✨ Cosa fa
 
@@ -26,7 +26,7 @@
 - Si sospende automaticamente a schermo spento, durante le chiamate (`CallGate`) e in tasca (`PocketGate`).
 
 ### 📷 Scanner QR & barcode invisibile (Home)
-Si avvia in una finestra `1×1` trasparente senza animazioni né schermate intermedie:
+Si avvia invisibile (in una finestra `1×1` trasparente senza animazioni né schermate intermedie) e scannerizza:
 - **URL (`http://` / `https://`)**: apre subito i link puliti; blocca con avviso esplicito i link sospetti (indirizzi mascherati con `@`, IP nudi, punycode `xn--`, link abbreviati, download diretti `.apk`/`.exe`/`.zip`, HTTP sospetti).
 - **Codici a barre lineari**: cerca direttamente su Google.
 - **Reti Wi-Fi**: supporta QR standard `WIFI:...` e credenziali in testo libero (`SSID/Rete` + `Password`), proponendo la connessione nativa (`Settings.ACTION_WIFI_ADD_NETWORKS`).
@@ -34,7 +34,7 @@ Si avvia in una finestra `1×1` trasparente senza animazioni né schermate inter
 - **Testo generico**: azioni rapide **`Salva in Mind Space`**, **`Cerca su Google`** e **`Copia`**.
 
 ### 🧠 Analisi multimodale 100% AI (dentro le app)
-Acquisizione silenziosa dello schermo, bagliore multicolore rotante e gesto *cerchia con il dito* — nessun OCR locale:
+Acquisizione silenziosa dello schermo, bagliore multicolore rotante e gesto *cerchia con il dito*:
 - **Gemini Nano on-device** (`ML Kit GenAI Prompt API` / AICore) con pipeline in 2 passaggi: trascrizione visiva fedele (`temperature = 0`) → ragionamento olistico in formato compatto `CHIAVE: valore`.
 - **Modello offline `.litertlm`** (**LiteRT-LM**) importabile da una cartella del telefono con fallback automatico `GPU → CPU`.
 - **LLM locale in rete** (Ollama, LM Studio, llama.cpp compatibili OpenAI).
