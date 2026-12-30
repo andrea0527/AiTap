@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tema principale dell'app: Material 3 con supporto chiaro/scuro. -->
+    <style name="Theme.Aitap" parent="Theme.Material3.DayNight">
+        <item name="colorPrimary">#6200EE</item>
+        <item name="android:windowIsTranslucent">false</item>
+    </style>
+
+    <!-- Tema per Attività completamente invisibili (QR/Barcode Scanner dalla Home). -->
+    <style name="Theme.Aitap.Translucent" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <!-- Tema per la schermata Impostazioni. -->
+    <style name="Theme.Aitap.Settings" parent="Theme.Material3.DayNight" />
+
+</resources>

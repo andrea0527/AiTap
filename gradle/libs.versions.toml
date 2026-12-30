@@ -1,0 +1,77 @@
+[versions]
+# Toolchain (compatibile API 36/37 / SDK Platform 37)
+kotlin = "2.1.20"
+agp = "8.7.0"
+ksp = "2.1.20-1.0.22"
+
+# Compose / Material 3 Expressive
+composeBom = "1.7.0"   # Compose BOM stabile reale; AGP 8.7 + Gradle 8.14 compatibili
+material3 = "1.5.0"
+material3WindowSize = "1.4.0"
+
+# AndroidX
+lifecycle = "2.8.2"
+activityCompose = "1.9.0"
+datastore = "1.1.1"
+work = "2.10.0"
+room = "2.7.0"
+appsearch = "1.1.0"
+
+# Hilt
+hilt = "2.52"
+hiltNavigationCompose = "1.2.0"
+
+# CameraX & ML Kit
+cameraX = "1.4.0"
+mlkitBarcode = "17.0.2"
+mlkitText = "19.0.1"
+mlkitEmbedding = "1.0.0"
+playServicesMlkit = "18.2.0"   # GenAI / Gemini Nano on-device (AICore)
+
+# Utilità
+gson = "2.10.1"
+timber = "5.3.1"
+kotlinxCoroutines = "1.10.0"
+
+[libraries]
+# Compose BOM (tutte le librerie androidx.compose prendono la versione da qui)
+compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+androidx-compose-ui = { group = "androidx.compose.ui", name = "ui" }
+androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
+androidx-compose-material3-window = { group = "androidx.compose.material3", name = "material3-window-size-class" }
+androidx-lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose" }
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose" }
+androidx-datastore-preferences = { group = "androidx.datastore", name = "datastore-preferences" }
+androidx-work-runtime-ktx = { group = "androidx.work", name = "work-runtime-ktx" }
+androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
+androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
+androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+androidx-appsearch = { group = "androidx.appsearch", name = "appsearch", version.ref = "appsearch" }
+
+# Hilt
+hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
+hilt-compiler = { group = "com.google.dagger", name = "hilt-compiler", version.ref = "hilt" }
+hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "hiltNavigationCompose" }
+
+# CameraX
+camerax-core = { group = "androidx.camera", name = "camera-core", version.ref = "cameraX" }
+camerax-camera2 = { group = "androidx.camera", name = "camera-camera2", version.ref = "cameraX" }
+camerax-lifecycle = { group = "androidx.camera", name = "camera-lifecycle", version.ref = "cameraX" }
+camerax-view = { group = "androidx.camera", name = "camera-view", version.ref = "cameraX" }
+
+# ML Kit
+mlkit-barcode = { group = "com.google.mlkit", name = "barcode-scanning", version.ref = "mlkitBarcode" }
+mlkit-text = { group = "com.google.mlkit", name = "text-recognition", version.ref = "mlkitText" }
+mlkit-embedding = { group = "com.google.mlkit", name = "embedding", version.ref = "mlkitEmbedding" }
+play-services-mlkit = { group = "com.google.android.gms", name = "play-services-mlkit", version.ref = "playServicesMlkit" }
+
+# Utilità
+gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }
+timber = { group = "com.jakewharton.timber", name = "timber", version.ref = "timber" }
+kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "kotlinxCoroutines" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+hilt-android = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }

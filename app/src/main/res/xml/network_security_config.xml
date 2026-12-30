@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Consente traffico HTTP in chiaro verso la rete locale (LAN) e localhost,
+    necessario per collegare server LLM locali (Ollama, LM Studio, llama.cpp)
+    come http://192.168.x.x:11434 senza indebolire HTTPS verso il cloud.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

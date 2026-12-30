@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Aitap</string>
+    <string name="accessibility_service_description">Aitap Accessibility Service</string>
+    <string name="onboarding_title">Onboarding permessi</string>
+    <string name="onboarding_continue">Continua</string>
+    <string name="onboarding_open_settings">Apri impostazioni</string>
+    <string name="settings_title">Impostazioni</string>
+    <string name="setting_double_tap_sensitivity">Sensibilità doppio tap sul retro</string>
+    <string name="setting_debug_qr_photos">Conserva foto QR per debug</string>
+    <string name="setting_calendar_mode">Modalità calendario</string>
+    <string name="setting_calendar_safe">Sicura conferma prima di inserire</string>
+    <string name="setting_calendar_direct">Diretta inserimento automatico</string>
+    <string name="setting_live_updates">Live Updates sperimentali</string>
+    <string name="setting_byok_api_key">Chiave API personale BYOK</string>
+    <string name="setting_byok_provider">Provider BYOK</string>
+    <string name="qr_no_code">Nessun QR code trovato</string>
+    <string name="qr_found">QR code rilevato</string>
+    <string name="pillola_acquisizione">Acquisizione...</string>
+    <string name="pillola_analisi">Analisi AI...</string>
+    <string name="pillola_evento">Evento trovato</string>
+    <string name="pillola_salvato">Salvato nel Mind Space</string>
+    <string name="mind_space_title">Mind Space</string>
+    <string name="mind_space_empty">Il Mind Space e vuoto</string>
+    <string name="prompt_bar_label">Cerca o chiedi all\'AI</string>
+    <string name="prompt_bar_placeholder">es. trova le ricette</string>
+    <string name="prompt_bar_search">Cerca</string>
+    <string name="prompt_bar_reorganize">Riorganizza</string>
+    <string name="circle_search_qr">Scansiona QR</string>
+    <string name="circle_search_close">Chiudi</string>
+    <string name="semantic_indexing">Indicizzazione semantica...</string>
+    <string name="semantic_indexing_done">Elementi classificati</string>
+
+    <!-- Accessibilità (MindSpaceScreen banner) -->
+    <string name="accessibility_banner_title">Servizio di accessibilità non abilitato</string>
+    <string name="accessibility_banner_text">Abilita Aitap in Impostazioni &gt; Accessibilità per acquisire schermate con il doppio tap sul retro.</string>
+    <string name="accessibility_enable_button">Abilita accessibilità</string>
+
+    <!-- Nuova nota (MindSpaceScreen dialog) -->
+    <string name="new_note_title">Nuova nota</string>
+    <string name="new_note_field_title">Titolo</string>
+    <string name="new_note_field_text">Testo</string>
+    <string name="new_note_field_category">Categoria (opzionale)</string>
+    <string name="new_note_save">Salva</string>
+    <string name="new_note_cancel">Annulla</string>
+
+    <!-- Dettaglio item -->
+    <string name="detail_open_app_source">Apri app sorgente</string>
+
+    <!-- Sezioni impostazioni -->
+    <string name="settings_section_input">Doppio tap e gesti</string>
+    <string name="settings_section_privacy">Privacy e debug</string>
+    <string name="settings_section_calendar">Calendario</string>
+    <string name="settings_section_live_updates">Live Updates sperimentale</string>
+    <string name="settings_section_ai">Assistente AI</string>
+    <string name="setting_ai_mode">Assistente AI attivo</string>
+    <string name="setting_ai_mode_change">Cambia</string>
+    <string name="setting_web_search">Ricerca web per Gemini Nano</string>
+    <string name="setting_web_search_desc">Solo quando non capisce cosa sia un contenuto, Gemini Nano esegue una breve ricerca web (Google, con fallback) per confermarlo. Disattivata di default: nessuna richiesta di rete per contenuti già chiari.</string>
+    <string name="settings_section_byok">Chiave API personale (BYOK)</string>
+    <string name="settings_section_screenshots">Screenshot e spazio</string>
+    <string name="setting_keep_screenshots">Conserva screenshot dopo il salvataggio</string>
+    <string name="setting_keep_screenshots_desc">Se disattivato, dopo il salvataggio nel Mind Space il PNG viene eliminato e la nota resta completa di titolo, riassunto, punti chiave, categoria, tag, link, app sorgente e promemoria. Fino alla conferma dalla notifica lo screenshot resta disponibile per Riprova.</string>
+    <string name="setting_manage_screenshots">Gestione screenshot</string>
+    <string name="setting_manage_screenshots_desc">Controlla lo spazio occupato, le immagini collegate alle note e gli orfani non usati.</string>
+
+    <!-- Gestione screenshot -->
+    <string name="screenshot_manager_title">Gestione screenshot</string>
+    <string name="screenshot_manager_subtitle">Immagini salvate nello spazio di Aitap</string>
+    <string name="screenshot_manager_space_label">Spazio occupato</string>
+    <string name="screenshot_manager_filter_all">Tutti</string>
+    <string name="screenshot_manager_filter_linked">Collegati a una nota</string>
+    <string name="screenshot_manager_filter_orphans">Orfani non usati</string>
+    <string name="screenshot_manager_select_all">Seleziona tutti</string>
+    <string name="screenshot_manager_deselect_all">Deseleziona tutti</string>
+    <string name="screenshot_manager_delete_orphans">Elimina orfani</string>
+    <string name="screenshot_manager_delete_selected">Elimina selezionati (%1$d)</string>
+    <string name="screenshot_manager_confirm_message">Verranno eliminate solo le immagini; le note nel Mind Space resteranno intatte.</string>
+    <string name="screenshot_manager_confirm_title">Eliminare %1$d screenshot?</string>
+    <string name="screenshot_manager_confirm_title_single">Eliminare 1 screenshot?</string>
+    <string name="screenshot_manager_confirm_freed">Spazio da liberare: %1$s.</string>
+    <string name="screenshot_manager_confirm_linked">%1$d note collegate manterranno titolo, riassunto, punti chiave, categoria, tag, link e promemoria.</string>
+    <string name="screenshot_manager_empty_title">Nessuno screenshot salvato</string>
+    <string name="screenshot_manager_empty_text">Gli screenshot conservati compaiono qui. Puoi attivare la conservazione dalle Impostazioni.</string>
+    <string name="screenshot_manager_filter_empty">Nessuna immagine in questa categoria.</string>
+    <string name="screenshot_manager_orphan_badge">Orfano</string>
+    <string name="screenshot_manager_linked_badge">Nota collegata</string>
+    <string name="screenshot_manager_no_note">Nessuna nota collegata</string>
+    <string name="screenshot_manager_more_notes">+%1$d note collegate</string>
+    <string name="screenshot_manager_close">Chiudi</string>
+    <string name="screenshot_manager_back">Indietro</string>
+    <string name="screenshot_manager_cancel">Annulla</string>
+    <string name="screenshot_manager_delete">Elimina</string>
+    <string name="screenshot_manager_deleted_one">1 screenshot eliminato · %1$s liberati</string>
+    <string name="screenshot_manager_deleted_many">%1$d screenshot eliminati · %2$s liberati</string>
+    <string name="screenshot_manager_error">Operazione non riuscita. Riprova.</string>
+
+    <!-- BYOK -->
+    <string name="byok_provider_gemini">Gemini</string>
+    <string name="byok_provider_openai">OpenAI</string>
+    <string name="byok_provider_anthropic">Anthropic</string>
+    <string name="byok_provider_custom">Personalizzato</string>
+    <string name="byok_provider_local">Locale</string>
+    <string name="byok_api_key_placeholder">Inserisci la chiave API</string>
+    <string name="byok_endpoint_label">Endpoint personalizzato</string>
+    <string name="byok_endpoint_hint">https://tuo-endpoint.openai.azure.com/...</string>
+    <string name="byok_save">Salva configurazione</string>
+    <string name="byok_saved">Configurazione BYOK salvata</string>
+
+    <!-- Monitoraggio utilizzo AI -->
+    <string name="settings_section_ai_usage">Utilizzo AI</string>
+    <string name="ai_usage_subtitle">Monitoraggio di quanto e come vengono usati i modelli AI</string>
+    <string name="ai_usage_status_title">Stato modelli</string>
+    <string name="ai_usage_engine_gemini">Gemini Nano (on-device)</string>
+    <string name="ai_usage_engine_local_model">Modello su file (.litertlm)</string>
+    <string name="ai_usage_engine_byok">BYOK API</string>
+    <string name="ai_usage_status_available">Disponibile</string>
+    <string name="ai_usage_status_unavailable">Non disponibile</string>
+    <string name="ai_usage_status_configured">Configurata</string>
+    <string name="ai_usage_status_not_configured">Non configurata</string>
+    <string name="ai_usage_status_checking">Verifica…</string>
+    <string name="ai_usage_usage_title">Statistiche d\'uso</string>
+    <string name="ai_usage_total_calls">Chiamate</string>
+    <string name="ai_usage_today">Oggi</string>
+    <string name="ai_usage_successes">Successi</string>
+    <string name="ai_usage_avg_duration">Durata media</string>
+    <string name="ai_usage_last_used">Ultimo utilizzo</string>
+    <string name="ai_usage_never_used">Nessuna analisi AI eseguita</string>
+    <string name="ai_usage_by_engine">Per motore</string>
+    <string name="ai_usage_by_feature">Per attività</string>
+    <string name="ai_usage_reset">Azzera statistiche</string>
+
+    <!-- Dettaglio Mind Space (sezione 5) -->
+    <string name="detail_untitled">Senza titolo</string>
+    <string name="detail_close">Chiudi</string>
+    <string name="detail_archived_badge">Archiviato</string>
+    <string name="detail_summary_label">Riassunto AI</string>
+    <string name="detail_highlights_label">In evidenza</string>
+    <string name="detail_analyzing_ai">Analisi AI in corso…</string>
+    <string name="detail_analyzing_subtitle">Cerco solo ciò che è rilevante e scarto il rumore</string>
+    <string name="detail_reanalyze">Rianalizza con AI</string>
+    <string name="detail_smart_actions">Azioni smart</string>
+    <string name="detail_base_actions">Azioni</string>
+    <string name="detail_open_maps">Apri in Maps</string>
+    <string name="detail_open_calendar">Calendario</string>
+    <string name="detail_open_link">Apri link</string>
+    <string name="detail_search_google">Cerca su Google</string>
+    <string name="detail_relasso">Ri-cerchia</string>
+    <string name="detail_share">Condividi</string>
+    <string name="detail_copy_text">Copia testo</string>
+    <string name="detail_copied">Testo copiato negli appunti.</string>
+    <string name="detail_edit">Modifica</string>
+    <string name="detail_edit_close">Chiudi modifica</string>
+    <string name="detail_edit_title">Titolo</string>
+    <string name="detail_edit_category">Categoria</string>
+    <string name="detail_edit_tags">Tag (separati da virgola)</string>
+    <string name="detail_edit_text">Testo</string>
+    <string name="detail_save">Salva</string>
+    <string name="detail_cancel">Annulla</string>
+    <string name="detail_saved">Modifiche salvate.</string>
+    <string name="detail_archive">Archivia</string>
+    <string name="detail_restore">Ripristina</string>
+    <string name="detail_archived_msg">Elemento archiviato.</string>
+    <string name="detail_restored_msg">Elemento ripristinato.</string>
+    <string name="detail_delete">Elimina</string>
+    <string name="detail_link_open_failed">Impossibile aprire il link.</string>
+    <string name="detail_calendar_unavailable">Nessuna app calendario disponibile.</string>
+    <string name="detail_maps_unavailable">Nessuna app mappe disponibile.</string>
+    <string name="detail_app_unavailable">Impossibile aprire l\'app sorgente.</string>
+    <string name="detail_share_failed">Impossibile condividere il contenuto.</string>
+    <string name="detail_no_text_share">Nessun testo da condividere o copiare.</string>
+    <string name="detail_event_fallback">Evento</string>
+    <string name="detail_search_failed">Impossibile aprire la ricerca.</string>
+    <string name="detail_preview_desc">Anteprima screenshot</string>
+    <string name="detail_remove_photo">Rimuovi solo foto</string>
+    <string name="detail_remove_photo_done">Foto rimossa. La nota resta nel Mind Space.</string>
+    <string name="detail_typo_badge">Nota testuale</string>
+    <string name="detail_attributes_label">Dettagli</string>
+    <string name="detail_source_link_label">Link sorgente</string>
+
+    <!-- Ri-cerchia screenshot (overlay a lazo) -->
+    <string name="crop_title">Ri-cerchia</string>
+    <string name="crop_hint">Disegna un cerchio attorno all\'area da analizzare.</string>
+    <string name="crop_selected_hint">Area selezionata: scegli un\'azione.</string>
+    <string name="crop_no_selection">Cerchia un\'area dell\'immagine per attivare le azioni.</string>
+    <string name="crop_select_first">Cerchia prima un\'area nell\'immagine.</string>
+    <string name="crop_no_image">Screenshot non disponibile.</string>
+    <string name="crop_loading_image">Caricamento immagine…</string>
+    <string name="crop_result_label">Risultato</string>
+    <string name="crop_selection_too_small">Selezione troppo piccola: cerchia un\'area più ampia.</string>
+    <string name="crop_ai_category_label">Categoria: %1$s</string>
+    <string name="crop_ai_tags_label">Tag: %1$s</string>
+    <string name="crop_ai_prompt">Analizza questo ritaglio di screenshot. Descrivi in modo chiaro e utile cosa contiene: testo principale, dati chiave, link o elementi d\'interesse. Rispondi in italiano.</string>
+    <string name="crop_qr">QR / Barcode</string>
+    <string name="crop_ai">Invia all\'AI</string>
+    <string name="crop_ai_title">Analisi AI</string>
+    <string name="crop_retry">Riprova</string>
+    <string name="crop_cancel">Annulla</string>
+    <string name="crop_processing_qr">Scansione QR…</string>
+    <string name="crop_processing_ai">Analisi AI…</string>
+    <string name="crop_no_qr">Nessun QR code o codice a barre trovato.</string>
+    <string name="crop_ai_empty">L\'AI non ha restituito un risultato.</string>
+    <string name="crop_generic_error">Operazione non riuscita. Riprova.</string>
+    <string name="crop_copied">Testo copiato negli appunti.</string>
+    <string name="crop_open">Apri</string>
+    <string name="crop_copy">Copia</string>
+    <string name="crop_search_google">Cerca su Google</string>
+    <string name="detail_reminder_label">Promemoria</string>
+    <string name="detail_reminder_due">Scadenza: %1$s</string>
+    <string name="detail_reminder_alert_at">Avviso: %1$s</string>
+    <string name="detail_reminder_done">Fatto</string>
+    <string name="detail_reminder_snooze">Tra 10 min</string>
+    <string name="detail_reminder_restore">Riattiva</string>
+    <string name="detail_reminder_completed">Promemoria completato</string>
+</resources>

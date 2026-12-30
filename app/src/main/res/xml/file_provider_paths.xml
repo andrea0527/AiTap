@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Cartella cache interna per foto QR debug (opzionale, toggle impostazioni). -->
+    <cache-path name="qr_debug" path="qr_debug/" />
+    <!-- Cartella cache esterna (fallback su alcuni dispositivi). -->
+    <external-cache-path name="qr_debug_external" path="qr_debug/" />
+</paths>

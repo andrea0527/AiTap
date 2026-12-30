@@ -1,0 +1,52 @@
+# Build & Gradle
+*.iml
+.gradle/
+.kotlin/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Local configuration & secrets
+local.properties
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+.env
+.env.*
+
+# IDE (Android Studio / IntelliJ / VS Code)
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs & temporary files
+*.log
+*.hprof
+hs_err_pid*
+
+# Large local AI model weights (never commit)
+*.litertlm
+*.task
+*.bin
+*.gguf
+*.tflite
+*.safetensors
+
+# Debug dumps & local screenshots
+last_ai_debug.txt
+qr_debug/
+screenshots/

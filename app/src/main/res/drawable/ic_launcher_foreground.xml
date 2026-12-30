@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Orbita del tap: anello sottile attorno alla A. -->
+    <path
+        android:pathData="M54,25.5 a28.5,28.5 0 1,0 0,57 a28.5,28.5 0 1,0 0,-57 Z"
+        android:fillColor="#00000000"
+        android:strokeColor="#47FFFFFF"
+        android:strokeWidth="1.8" />
+
+    <!-- Monogramma A: due gambe bianche con estremità arrotondate. -->
+    <path
+        android:pathData="M38,77 L54,30"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="9.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M54,30 L70,77"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="9.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Traversa menta: il tocco che attraversa la A. -->
+    <path
+        android:pathData="M42.5,62 L65.5,62"
+        android:fillColor="#00000000"
+        android:strokeWidth="8.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:type="linear"
+                android:startX="42.5"
+                android:startY="62"
+                android:endX="65.5"
+                android:endY="62"
+                android:startColor="#9BF5D9"
+                android:endColor="#6FE7E3" />
+        </aapt:attr>
+    </path>
+
+    <!-- Punto di tocco sull'orbita, in alto a destra. -->
+    <path
+        android:pathData="M75.18,30.73 a4.2,4.2 0 1,0 0,8.4 a4.2,4.2 0 1,0 0,-8.4 Z"
+        android:fillColor="#86F2D8" />
+</vector>
