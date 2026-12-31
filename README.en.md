@@ -15,6 +15,12 @@
   <img alt="License" src="https://img.shields.io/badge/License-MIT-blue.svg" />
 </p>
 
+<p align="center">
+  <a href="https://github.com/andrea0527/AiTap/releases/latest">
+    <img alt="Download APK" src="https://img.shields.io/github/v/release/andrea0527/AiTap?style=for-the-badge&label=Download%20APK&color=3DDC84&logo=android&logoColor=white" />
+  </a>
+</p>
+
 ---
 
 **Aitap** turns a natural gesture — a double tap on the back of your smartphone — into an invisible universal scanner when you're on the Home screen, and into a multimodal **AI** assistant inside any app. Everything you want to remember stays organized in your **Mind Space**.
