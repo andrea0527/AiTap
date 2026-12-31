@@ -102,6 +102,12 @@ On Windows (PowerShell):
 3. **Notifications** — displays quick actions for saving, editing, and reminders.
 4. **Calendar** *(optional)* — enables direct event insertion; falls back to `Intent.ACTION_INSERT` when not granted.
 
+### APK Installation (Play Protect / Restricted settings)
+Because Aitap uses an **Accessibility Service**, Android may show a security warning when sideloading the APK outside Google Play:
+1. If **Google Play Protect** blocks installation: open the **Play Store** → profile icon → **Play Protect** → gear icon ⚙️ → temporarily turn off **Scan apps with Play Protect**, install the APK, then turn it back on right away.
+2. If Android blocks enabling Accessibility: go to **Settings → Apps → Aitap → ⋮ menu (top right) → Allow restricted settings**, then enable the service in **Settings → Accessibility → Aitap**.
+*(Alternatively, installing via PC with `adb install -r Aitap-v1.0.0.apk` bypasses the Play Protect prompt.)*
+
 ---
 
 ## 📁 Project Structure
