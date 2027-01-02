@@ -23,7 +23,8 @@ import kotlinx.coroutines.flow.map
  * - Modalità calendario ("safe" default con conferma, "direct" inserimento diretto)
  * - Live Updates sperimentale (API promosse)
  * - Ricerca web opzionale per Gemini Nano (solo se non capisce un contenuto)
- * - Chiave API BYOK e provider selezionato
+ * - Provider BYOK selezionato (la chiave API BYOK non viene più salvata qui: resta in
+ *   EncryptedSharedPreferences; l'ex copia in chiaro è rimossa con removeLegacyPlaintextByokApiKey)
  * - Modalità del motore AI scelta nell'onboarding (Nano, locale, API, solo QR)
  * - Completamento della presentazione iniziale
  * - Stati permessi onboarding (Accessibilità, Camera, Notifiche, Calendario, Batteria)
@@ -186,7 +187,9 @@ class SettingsDataStore(private val dataStore: DataStore<Preferences>) {
     // AI Engine BYOK (chiave utente cifrata in EncryptedPreferences/Keystore)
     // -----------------------------------------------------------------------
 
-    /** Chiave API personale (BYOK) per provider cloud (Gemini, OpenAI, Anthropic, custom). */
+    /** Copia legacy in chiaro della chiave API BYOK: non più letta dall'app, esposta solo per
+     * rimuovere il valore salvato dalle versioni precedenti. La chiave live sta in
+     * EncryptedSharedPreferences. */
     val byokApiKey: Flow<String?> =
         dataStore.data.map { it[KEY_BYOK_API_KEY] }
 
@@ -194,6 +197,11 @@ class SettingsDataStore(private val dataStore: DataStore<Preferences>) {
         dataStore.edit {
             if (value == null) it.remove(KEY_BYOK_API_KEY) else it[KEY_BYOK_API_KEY] = value
         }
+    }
+
+    /** Rimuove la copia in chiaro della chiave BYOK salvata dalle versioni precedenti. */
+    suspend fun removeLegacyPlaintextByokApiKey() {
+        if (byokApiKey.firstOrNull() != null) setByokApiKey(null)
     }
 
     /** Provider selezionato per BYOK (es. "gemini", "openai", "anthropic", "custom"). */

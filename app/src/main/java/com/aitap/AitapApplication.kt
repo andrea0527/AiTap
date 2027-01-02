@@ -6,6 +6,9 @@ import android.content.Context
 import android.os.Build
 import com.aitap.di.AppContainer
 import com.aitap.work.WorkManagerUtil
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
 /**
@@ -50,6 +53,10 @@ class AitapApplication : Application() {
         // Registra il worker periodico di indicizzazione semantica (Mind Space + AppSearch).
         // Esegue ogni 6 ore in background tramite WorkManager.
         WorkManagerUtil.enqueueSemanticIndexWorker(this)
+
+        CoroutineScope(Dispatchers.IO).launch {
+            AppContainer.settingsDataStore.removeLegacyPlaintextByokApiKey()
+        }
 
         // Handler globale per eccezioni non catturate (crash su thread principali).
         Thread.setDefaultUncaughtExceptionHandler { _, throwable ->
