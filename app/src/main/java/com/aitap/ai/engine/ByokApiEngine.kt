@@ -315,37 +315,6 @@ class ByokApiEngine(
         return if (parsed.success) parsed else parsed.copy(rawJson = rawJson)
     }
 
-    private fun extractJsonField(json: String, dottedPath: String): String {
-        // Naviga davvero il JSON annidato, es.:
-        // - OpenAI / custom: choices[0].message.content
-        // - Gemini: candidates[0].content.parts[0].text
-        // - Anthropic: content[0].text
-        return try {
-            var element: com.google.gson.JsonElement = com.google.gson.JsonParser.parseString(json)
-            for (segment in dottedPath.split(".")) {
-                val (name, index) = splitPathSegment(segment)
-                element = when {
-                    element.isJsonObject -> element.asJsonObject.get(name)
-                    element.isJsonArray && index != null -> element.asJsonArray.get(index)
-                    else -> null
-                } ?: break
-            }
-            element?.asString.orEmpty()
-        } catch (e: Exception) {
-            Timber.w(e, "Impossibile estrarre il campo JSON '$dottedPath'")
-            ""
-        }
-    }
-
-    private fun splitPathSegment(segment: String): Pair<String, Int?> {
-        val match = Regex("""^(.+?)\[(\d+)\]$""").matchEntire(segment)
-        return if (match != null) {
-            match.groupValues[1] to match.groupValues[2].toInt()
-        } else {
-            segment to null
-        }
-    }
-
     /**
      * Configurazione BYOK letta/scritta in modo coerente tra la schermata
      * Impostazioni e il motore, custodita cifrata in
@@ -371,9 +340,9 @@ class ByokApiEngine(
 
     /**
      * Salva la configurazione BYOK (provider, chiave API, endpoint custom).
-     * Scrive su EncryptedSharedPreferences usata da [isAvailable] e [analyze]
-     * e specchia i valori su SettingsDataStore cosi che le impostazioni UI
-     * rimangano coerenti con la configurazione effettiva del motore.
+     * Scrive su EncryptedSharedPreferences usata da [isAvailable] e [analyze];
+     * provider ed endpoint sono specchiati su SettingsDataStore per le impostazioni UI,
+     * la chiave API resta esclusivamente nelle prefs cifrate.
      */
     suspend fun saveConfig(
         provider: String,
@@ -389,7 +358,6 @@ class ByokApiEngine(
         editor.apply()
 
         AppContainer.settingsDataStore.setByokProvider(provider)
-        AppContainer.settingsDataStore.setByokApiKey(apiKey)
         AppContainer.settingsDataStore.setByokCustomEndpoint(customEndpoint)
     }
 
@@ -411,5 +379,40 @@ class ByokApiEngine(
 
     private fun escapeJson(s: String): String {
         return s.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n")
+    }
+}
+
+// Naviga davvero il JSON annidato, es.:
+// - OpenAI / custom: choices[0].message.content
+// - Gemini: candidates[0].content.parts[0].text
+// - Anthropic: content[0].text
+//
+// L'indice [n] si applica al figlio omonimo: per "choices[0]" si legge il
+// campo "choices" dell'oggetto e poi l'elemento 0 dell'array risultante.
+internal fun extractJsonField(json: String, dottedPath: String): String {
+    return try {
+        var element: com.google.gson.JsonElement = com.google.gson.JsonParser.parseString(json)
+        for (segment in dottedPath.split(".")) {
+            val (name, index) = splitPathSegment(segment)
+            element = when {
+                element.isJsonObject -> element.asJsonObject.get(name)
+                    ?.let { if (index != null && it.isJsonArray) it.asJsonArray.get(index) else it }
+                element.isJsonArray && index != null -> element.asJsonArray.get(index)
+                else -> null
+            } ?: break
+        }
+        element?.asString.orEmpty()
+    } catch (e: Exception) {
+        Timber.w(e, "Impossibile estrarre il campo JSON '$dottedPath'")
+        ""
+    }
+}
+
+private fun splitPathSegment(segment: String): Pair<String, Int?> {
+    val match = Regex("""^(.+?)\[(\d+)\]$""").matchEntire(segment)
+    return if (match != null) {
+        match.groupValues[1] to match.groupValues[2].toInt()
+    } else {
+        segment to null
     }
 }
