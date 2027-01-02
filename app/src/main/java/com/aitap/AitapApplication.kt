@@ -25,7 +25,9 @@ class AitapApplication : Application() {
         super.onCreate()
 
         // Timber per logging strutturato. In debug stampa su logcat.
-        Timber.plant(Timber.DebugTree())
+        if (BuildConfig.DEBUG) {
+            Timber.plant(Timber.DebugTree())
+        }
 
         // Inizializzazione container DI manuale (AppDatabase, DataStore, repository, servizi, ecc.)
         AppContainer.init(this)
@@ -52,8 +54,11 @@ class AitapApplication : Application() {
         WorkManagerUtil.enqueueSemanticIndexWorker(this)
 
         // Handler globale per eccezioni non catturate (crash su thread principali).
-        Thread.setDefaultUncaughtExceptionHandler { _, throwable ->
+        // Delega all'handler precedente affinché il processo termini regolarmente.
+        val previousExceptionHandler = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
             Timber.e(throwable, "Eccezione non gestita rilevata")
+            previousExceptionHandler?.uncaughtException(thread, throwable)
         }
     }
 }

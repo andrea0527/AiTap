@@ -104,9 +104,9 @@ On Windows (PowerShell):
 
 ### APK Installation (Play Protect / Restricted settings)
 Because Aitap uses an **Accessibility Service**, Android may show a security warning when sideloading the APK outside Google Play:
-1. If **Google Play Protect** blocks installation: open the **Play Store** → profile icon → **Play Protect** → gear icon ⚙️ → temporarily turn off **Scan apps with Play Protect**, install the APK, then turn it back on right away.
-2. If Android blocks enabling Accessibility: go to **Settings → Apps → Aitap → ⋮ menu (top right) → Allow restricted settings**, then enable the service in **Settings → Accessibility → Aitap**.
-*(Alternatively, installing via PC with `adb install -r Aitap-v1.0.0.apk` bypasses the Play Protect prompt.)*
+1. **Recommended:** install from your PC with `adb install -r Aitap-v1.0.0.apk` — installing via ADB bypasses the Play Protect block.
+2. Only if you install the APK directly on the phone and **Google Play Protect** blocks installation (last resort): open the **Play Store** → profile icon → **Play Protect** → gear icon ⚙️ → temporarily turn off **Scan apps with Play Protect**, install the APK, then turn it back on right away.
+3. If Android blocks enabling Accessibility: go to **Settings → Apps → Aitap → ⋮ menu (top right) → Allow restricted settings**, then enable the service in **Settings → Accessibility → Aitap**.
 
 ---
 

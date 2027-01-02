@@ -104,9 +104,9 @@ Su Windows (PowerShell):
 
 ### Installazione da APK (avviso Play Protect / Impostazioni con restrizioni)
 Poiché Aitap usa il **Servizio di Accessibilità**, Android può mostrare un avviso di sicurezza quando l'APK viene installato fuori dal Play Store:
-1. Se **Google Play Protect** blocca l'installazione: apri il **Play Store** → icona del profilo → **Play Protect** → ingranaggio ⚙️ → disattiva temporaneamente **Analizza le app con Play Protect**, installa l'APK e poi riattivalo subito.
-2. Se Android blocca l'attivazione dell'Accessibilità: vai in **Impostazioni → App → Aitap → menu ⋮ (in alto a destra) → Consenti impostazioni con restrizioni**, poi abilita il servizio in **Impostazioni → Accessibilità → Aitap**.
-*(In alternativa, l'installazione da PC con `adb install -r Aitap-v1.0.0.apk` evita il blocco di Play Protect.)*
+1. **Consigliato:** installa da PC con `adb install -r Aitap-v1.0.0.apk` — il metodo via ADB evita il blocco di Play Protect.
+2. Solo se installi l'APK direttamente sul telefono e **Google Play Protect** blocca l'installazione (ultima risorsa): apri il **Play Store** → icona del profilo → **Play Protect** → ingranaggio ⚙️ → disattiva temporaneamente **Analizza le app con Play Protect**, installa l'APK e poi riattivalo subito.
+3. Se Android blocca l'attivazione dell'Accessibilità: vai in **Impostazioni → App → Aitap → menu ⋮ (in alto a destra) → Consenti impostazioni con restrizioni**, poi abilita il servizio in **Impostazioni → Accessibilità → Aitap**.
 
 ---
 

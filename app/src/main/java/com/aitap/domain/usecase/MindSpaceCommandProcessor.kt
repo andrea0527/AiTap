@@ -76,6 +76,9 @@ class MindSpaceCommandProcessor(
     private val webResultsProvider: suspend (String) -> List<WebSearchResult> = { query ->
         WebSearchClient.briefSearch(query, maxResults = 1).results
     },
+    private val webSearchEnabledProvider: suspend () -> Boolean = {
+        runCatching { AppContainer.settingsDataStore.webSearchEnabled.firstOrNull() ?: false }.getOrDefault(false)
+    },
     private val nowProvider: () -> Long = { System.currentTimeMillis() }
 ) {
 
@@ -699,7 +702,8 @@ class MindSpaceCommandProcessor(
 
             var enrichedCount = 0
             var missingCount = 0
-            if (requestedAttrs.isNotEmpty()) {
+            val webEnrichmentEnabled = webSearchEnabledProvider()
+            if (requestedAttrs.isNotEmpty() && webEnrichmentEnabled) {
                 val activeById = repository.getAllOnce().associateBy { it.id }
                 val targetItems = idsToAssign.mapNotNull { activeById[it] }
                 val outcome = enrichItems(
@@ -720,7 +724,11 @@ class MindSpaceCommandProcessor(
                     append(" (${legacyCollections.size} raccolte accorpate)")
                 }
                 if (requestedAttrs.isNotEmpty()) {
-                    append("; $enrichedCount arricchiti con ${requestedAttrs.joinToString(", ")}")
+                    if (webEnrichmentEnabled) {
+                        append("; $enrichedCount arricchiti con ${requestedAttrs.joinToString(", ")}")
+                    } else {
+                        append("; arricchimento web saltato (ricerca web disattivata)")
+                    }
                 }
                 if (missingCount > 0) append(", $missingCount senza dati trovati")
                 append('.')
@@ -737,6 +745,11 @@ class MindSpaceCommandProcessor(
         originalText: String,
         onProgress: (String) -> Unit
     ): MindSpaceCommandResult {
+        if (!webSearchEnabledProvider()) {
+            return MindSpaceCommandResult.Failed(
+                "Ricerca web disattivata: abilitala nelle Impostazioni per arricchire gli elementi dal web."
+            )
+        }
         val requestedAttrs = MindSpaceIntentParser.parseRequestedAttributes(intent.extra.orEmpty())
             .filterNot { it in GENERIC_EXTRA_WORDS }
             .ifEmpty { listOf("genere", "anno") }
