@@ -127,7 +127,7 @@ class LiteRtLmEngine(
                     )
                 }
 
-                Timber.i("LiteRtLmEngine risposta (%d chars, vision=%s): %s", rawText.length, imageBytes != null, rawText.take(240))
+                Timber.i("LiteRtLmEngine risposta (%d chars, vision=%s)", rawText.length, imageBytes != null)
                 val parsed = if (request.freeform) {
                     AiPromptBuilder.parseFreeformResponse(rawText)
                 } else {

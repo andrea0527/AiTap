@@ -268,6 +268,7 @@ class MindSpaceOrchestratorTest {
             repository = repository,
             aiEngineProvider = { engine },
             smallModelActiveProvider = { false },
+            webSearchEnabledProvider = { true },
             webResultsProvider = {
                 listOf(
                     WebSearchResult(
@@ -310,6 +311,40 @@ class MindSpaceOrchestratorTest {
     }
 
     @Test
+    fun enrichWebFailsWhenWebSearchIsDisabled() = runBlocking {
+        val repository = FakeMindItemRepository()
+        repository.insert(
+            MindItem(
+                title = "Inception",
+                summary = "Film visto con Marco",
+                category = "Film",
+                isProcessed = true
+            )
+        )
+        val engine = object : AiEngine {
+            override val providerName = "Fake"
+            override suspend fun isAvailable() = true
+            override suspend fun analyze(request: AiRequest): AiResponse = AiResponse(
+                success = true,
+                summary = "ACTION: enrich_web\nTARGET: Film\nFILTER: film\nEXTRA: genere"
+            )
+        }
+        val processor = MindSpaceCommandProcessor(
+            repository = repository,
+            aiEngineProvider = { engine },
+            smallModelActiveProvider = { false },
+            webSearchEnabledProvider = { false },
+            webResultsProvider = { error("La ricerca web non deve essere eseguita") },
+            nowProvider = { 1_700_000_000_000L }
+        )
+
+        val result = processor.process("metti il genere ai film")
+
+        assertTrue("Atteso Failed, ottenuto $result", result is MindSpaceCommandResult.Failed)
+        assertTrue((result as MindSpaceCommandResult.Failed).message.contains("Ricerca web disattivata"))
+    }
+
+    @Test
     fun mergeIntoListCreatesCollectionAndEnrichesItems() = runBlocking {
         val repository = FakeMindItemRepository()
         val movie = MindItem(
@@ -340,6 +375,7 @@ class MindSpaceOrchestratorTest {
             repository = repository,
             aiEngineProvider = { engine },
             smallModelActiveProvider = { false },
+            webSearchEnabledProvider = { true },
             webResultsProvider = {
                 listOf(WebSearchResult("Alien - Wikipedia", "Film horror del 1979."))
             },
@@ -490,6 +526,7 @@ class MindSpaceOrchestratorTest {
         repository = repository,
         aiEngineProvider = { engine },
         smallModelActiveProvider = { false },
+        webSearchEnabledProvider = { true },
         webResultsProvider = { emptyList() },
         nowProvider = { 1_700_000_000_000L }
     )
